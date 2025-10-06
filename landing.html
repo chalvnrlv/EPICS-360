@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Tour Kebun Raya Balikpapan</title>
+    <link rel="stylesheet" href="vendor/reset.min.css">
+    <link rel="stylesheet" href="landing-style.css">
+</head>
+<body>
+    <div class="landing-container">
+        <header class="header">
+            <h1>Virtual Tour 360°</h1>
+            <h2>Kebun Raya Balikpapan</h2>
+            <p>Jelajahi keindahan alam Kebun Raya Balikpapan melalui virtual tour 360° yang menakjubkan</p>
+        </header>
+
+        <main class="tracks-selection">
+            <h3>Pilih Jalur Virtual Tour</h3>
+            <div class="tracks-grid">
+                <!-- Track 1: Embung (Now Active) -->
+                <div class="track-card available" onclick="selectTrack('embung')">
+                    <div class="track-image">
+                        <img src="tiles/0-img_20250329_091531_00_232/preview.jpg" alt="Track Embung" />
+                        <div class="track-overlay">
+                            <div class="play-button">▶</div>
+                        </div>
+                    </div>
+                    <div class="track-info">
+                        <h4>Track Embung</h4>
+                        <p>Nikmati ketenangan area embung dengan pemandangan air yang menyejukkan</p>
+                        <div class="track-stats">
+                            <span class="stat-item">
+                                <img src="img/info.png" alt="scenes" class="stat-icon">
+                                51 Scene
+                            </span>
+                            <span class="stat-item">
+                                <img src="img/link.png" alt="duration" class="stat-icon">
+                                ~30 Menit
+                            </span>
+                        </div>
+                        <div class="track-status available">Tersedia</div>
+                    </div>
+                </div>
+
+                <!-- Track 2: Hutan Paping (Placeholder) -->
+                <div class="track-card coming-soon">
+                    <div class="track-image">
+                        <div class="placeholder-image">
+                            <div class="placeholder-icon">🌲</div>
+                        </div>
+                        <div class="track-overlay">
+                            <div class="coming-soon-badge">Coming Soon</div>
+                        </div>
+                    </div>
+                    <div class="track-info">
+                        <h4>Track Hutan Paping</h4>
+                        <p>Jelajahi keanekaragaman hayati di area hutan paping yang eksotis</p>
+                        <div class="track-stats">
+                            <span class="stat-item">
+                                <img src="img/info.png" alt="scenes" class="stat-icon">
+                                30+ Scene
+                            </span>
+                            <span class="stat-item">
+                                <img src="img/link.png" alt="duration" class="stat-icon">
+                                ~25 Menit
+                            </span>
+                        </div>
+                        <div class="track-status coming-soon">Segera Hadir</div>
+                    </div>
+                </div>
+
+                <!-- Track 4: Orchidarium (Placeholder) -->
+                <div class="track-card coming-soon">
+                    <div class="track-image">
+                        <div class="placeholder-image">
+                            <div class="placeholder-icon">🌺</div>
+                        </div>
+                        <div class="track-overlay">
+                            <div class="coming-soon-badge">Coming Soon</div>
+                        </div>
+                    </div>
+                    <div class="track-info">
+                        <h4>Track Orchidarium</h4>
+                        <p>Temukan keindahan koleksi anggrek langka di rumah kaca orchidarium</p>
+                        <div class="track-stats">
+                            <span class="stat-item">
+                                <img src="img/info.png" alt="scenes" class="stat-icon">
+                                20+ Scene
+                            </span>
+                            <span class="stat-item">
+                                <img src="img/link.png" alt="duration" class="stat-icon">
+                                ~12 Menit
+                            </span>
+                        </div>
+                        <div class="track-status coming-soon">Segera Hadir</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Kebun Raya Balikpapan - Virtual Tour 360°</p>
+            <div class="footer-links">
+                <a href="#about">Tentang</a>
+                <a href="#contact">Kontak</a>
+                <a href="#help">Bantuan</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="landing.js"></script>
+</body>
+</html>

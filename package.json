@@ -1,0 +1,36 @@
+{
+  "name": "marzipano-virtual-tour",
+  "version": "1.0.0",
+  "description": "360° Virtual Tour menggunakan Marzipano",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server --port=8080 --open=/landing.html",
+    "start": "live-server --port=8080 --open=/landing.html",
+    "serve": "http-server -p 8080 -o",
+    "dev-embung": "live-server --port=8080 --open=/track-embung.html",
+    "dev-hutan-paping": "live-server --port=8080 --open=/track-hutan-paping.html",
+    "dev-orchidarium": "live-server --port=8080 --open=/track-orchidarium.html",
+    "build": "echo 'Static site - no build required'",
+    "preview": "http-server -p 8080 -o"
+  },
+  "keywords": [
+    "marzipano",
+    "360",
+    "panorama",
+    "virtual-tour",
+    "vr"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}
