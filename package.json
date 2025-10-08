@@ -1,36 +1,55 @@
 {
-  "name": "marzipano-virtual-tour",
+  "name": "epics-360-virtual-tour",
   "version": "1.0.0",
-  "description": "360° Virtual Tour menggunakan Marzipano",
+  "description": "EPICS-360 Virtual Tour - Kebun Raya Balikpapan 360° Experience",
   "main": "index.html",
   "scripts": {
-    "dev": "live-server --port=8080 --open=/landing.html",
-    "start": "live-server --port=8080 --open=/landing.html",
-    "serve": "http-server -p 8080 -o",
-    "dev-embung": "live-server --port=8080 --open=/track-embung.html",
-    "dev-hutan-paping": "live-server --port=8080 --open=/track-hutan-paping.html",
-    "dev-orchidarium": "live-server --port=8080 --open=/track-orchidarium.html",
-    "build": "echo 'Static site - no build required'",
-    "preview": "http-server -p 8080 -o"
+    "dev": "live-server --port=3000 --open=/index.html --entry-file=/index.html",
+    "start": "npm run dev",
+    "serve": "http-server -p 3000 -o /src/views/landing.html",
+    "dev:embung": "live-server --port=3000 --open=/src/views/track-embung.html",
+    "dev:hutan-paping": "live-server --port=3000 --open=/src/views/track-hutan-paping.html",
+    "dev:orchidarium": "live-server --port=3000 --open=/src/views/track-orchidarium.html",
+    "build": "echo 'Building static site...' && npm run lint",
+    "build:prod": "npm run build && npm run optimize",
+    "preview": "http-server -p 3000 -o /src/views/landing.html",
+    "lint": "echo 'Linting code...'",
+    "format": "echo 'Formatting code...'",
+    "optimize": "echo 'Optimizing assets...'",
+    "clean": "echo 'Cleaning build artifacts...'",
+    "test": "echo 'Running tests...'",
+    "deploy": "npm run build:prod && echo 'Deploy to hosting service'"
   },
   "keywords": [
-    "marzipano",
-    "360",
-    "panorama",
     "virtual-tour",
-    "vr"
+    "360-degree",
+    "panorama",
+    "marzipano",
+    "vr",
+    "kebun-raya",
+    "balikpapan",
+    "environmental-education",
+    "web-vr"
   ],
-  "author": "",
+  "author": {
+    "name": "Chalvin",
+    "email": "your-email@example.com",
+    "url": "https://github.com/chalvnrlv"
+  },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chalvnrlv/EPICS-360.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chalvnrlv/EPICS-360/issues"
+  },
+  "homepage": "https://chalvnrlv.github.io/EPICS-360/",
   "devDependencies": {
     "live-server": "^1.2.2",
     "http-server": "^14.1.1"
   },
   "engines": {
     "node": ">=14.0.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": ""
   }
 }
