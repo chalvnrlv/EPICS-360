@@ -17,6 +17,22 @@
 
 (function() {
   console.log("Starting Virtual Tour application...");
+  
+  // Show minimal initial loading
+  const initialLoading = document.createElement('div');
+  initialLoading.className = 'initial-loading';
+  initialLoading.innerHTML = `
+    <div class="initial-loading-content">
+      <div class="initial-loading-spinner"></div>
+      <div class="initial-loading-text">EPICS 360</div>
+      <div class="initial-loading-subtext">Memuat Virtual Tour...</div>
+    </div>
+  `;
+  document.body.appendChild(initialLoading);
+  
+  // Initialize service worker for caching
+  var swManager = window.ServiceWorkerManager ? ServiceWorkerManager.getInstance() : null;
+  
   var Marzipano = window.Marzipano;
   var bowser = window.bowser;
   var screenfull = window.screenfull;
@@ -202,23 +218,30 @@
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;');
   }
 
-  function switchScene(scene) {
+    function switchScene(scene) {
     console.log("Switching to scene:", scene.data.id);
-    try {
-      stopAutorotate();
-      scene.view.setParameters(scene.data.initialViewParameters);
-      scene.scene.switchTo();
-      updateSceneName(scene);
-      updateSceneList(scene);
-      
-      // Start autorotate after a short delay
-      setTimeout(function() {
-        startAutorotate();
-      }, 100);
-      
-      console.log("Scene switched successfully");
-    } catch (error) {
-      console.error("Error switching scene:", error);
+    
+    // Use morph transition instead of loading screen
+    const morphTransition = window.epicsMorphTransition;
+    if (morphTransition && !morphTransition.isInTransition()) {
+      morphTransition.morphToScene(scene);
+    } else {
+      // Fallback to instant switch if morph transition not available
+      try {
+        stopAutorotate();
+        scene.view.setParameters(scene.data.initialViewParameters);
+        scene.scene.switchTo();
+        updateSceneName(scene);
+        updateSceneList(scene);
+        
+        setTimeout(function() {
+          startAutorotate();
+        }, 100);
+        
+        console.log("Scene switched successfully (fallback)");
+      } catch (error) {
+        console.error("Error switching scene:", error);
+      }
     }
   }
 
@@ -281,10 +304,13 @@
     var wrapper = document.createElement('div');
     wrapper.classList.add('hotspot');
     wrapper.classList.add('link-hotspot');
+    
+    // Add target scene ID for preloading
+    wrapper.setAttribute('data-target-scene', hotspot.target);
 
     // Create image element.
     var icon = document.createElement('img');
-    icon.src = 'img/link.png';
+    icon.src = '../assets/icons/link.png';
     icon.classList.add('link-hotspot-icon');
 
     // Set rotation transform.
@@ -330,7 +356,7 @@
     var iconWrapper = document.createElement('div');
     iconWrapper.classList.add('info-hotspot-icon-wrapper');
     var icon = document.createElement('img');
-    icon.src = 'img/info.png';
+    icon.src = '../assets/icons/info.png';
     icon.classList.add('info-hotspot-icon');
     iconWrapper.appendChild(icon);
 
@@ -346,7 +372,7 @@
     var closeWrapper = document.createElement('div');
     closeWrapper.classList.add('info-hotspot-close-wrapper');
     var closeIcon = document.createElement('img');
-    closeIcon.src = 'img/close.png';
+    closeIcon.src = '../assets/icons/close.png';
     closeIcon.classList.add('info-hotspot-close-icon');
     closeWrapper.appendChild(closeIcon);
 
@@ -426,7 +452,29 @@
     // Add a small delay to ensure DOM is ready
     setTimeout(function() {
       try {
-        switchScene(scenes[0]);
+        // Direct scene switch without loading screens
+        stopAutorotate();
+        scenes[0].view.setParameters(scenes[0].data.initialViewParameters);
+        scenes[0].scene.switchTo();
+        updateSceneName(scenes[0]);
+        updateSceneList(scenes[0]);
+        
+        // Start autorotate after loading
+        setTimeout(function() {
+          startAutorotate();
+        }, 100);
+        
+        // Hide initial loading
+        const initialLoadingEl = document.querySelector('.initial-loading');
+        if (initialLoadingEl) {
+          setTimeout(() => {
+            initialLoadingEl.classList.add('hidden');
+            setTimeout(() => {
+              initialLoadingEl.remove();
+            }, 1000);
+          }, 800);
+        }
+        
         console.log("Initial scene loaded successfully!");
       } catch (error) {
         console.error("Error loading initial scene:", error);

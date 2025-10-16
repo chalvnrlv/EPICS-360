@@ -1,0 +1,509 @@
+/* ========================================
+   EPICS 360 Landing Page - Modern Carousel
+   ======================================== */
+
+/* CSS Custom Properties */
+:root {
+    /* Colors */
+    --color-bg: #FFDD44;
+    --color-card-border: #1D3DA0;
+    --color-card-label: rgba(149, 171, 254, 0.8);
+    --color-nav-button: #96A9E9;
+    --color-text-white: #ffffff;
+    --color-text-dark: #262626;
+    --color-mascot-green: #01B26E;
+    --color-mascot-dark: #00A968;
+    
+    /* Spacing */
+    --gap-cards: 3rem;
+    
+    /* Transitions */
+    --transition-smooth: transform 700ms ease-out, opacity 700ms ease-out;
+    --transition-all: all 700ms ease-out;
+    
+    /* Font */
+    --font-display: 'DynaPuff', cursive;
+}
+
+/* ========================================
+   Base Styles & Reset
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background: var(--color-bg);
+    font-family: var(--font-display);
+    color: var(--color-text-dark);
+    position: relative;
+}
+
+/* ========================================
+   Container & Layout
+   ======================================== */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow: hidden;
+}
+
+/* ========================================
+   Title Section
+   ======================================== */
+
+.title-section {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    transform: none;
+    text-align: left;
+    z-index: 40;
+    max-width: 600px;
+}
+
+.main-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 600;
+    color: var(--color-text-white);
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    font-weight: 400;
+    color: var(--color-text-dark);
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+}
+
+/* ========================================
+   Mascot Layers
+   ======================================== */
+
+.mascot-back-layer,
+.mascot-front-layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translate(120px, -180px) scale(0.4);
+    pointer-events: none;
+    display: none; /* Hidden on mobile by default */
+    transform-origin: center center;
+}
+
+.mascot-back-layer {
+    z-index: 36; /* Above center card */
+}
+
+.mascot-front-layer {
+    z-index: 37; /* Above mascot-back */
+}
+
+.mascot-back,
+.mascot-front {
+    width: auto;
+    height: auto;
+    max-width: 400px;
+    object-fit: contain;
+}
+
+/* ========================================
+   Carousel Container
+   ======================================== */
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2rem 0;
+    z-index: 25;
+}
+
+.carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* ========================================
+   Track Cards
+   ======================================== */
+
+.track-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    max-width: 350px;
+    height: 450px;
+    transform: translateX(-50%) translateY(-50%) translateZ(0);
+    transform-origin: center center;
+    transition: var(--transition-smooth);
+    backface-visibility: hidden;
+    will-change: transform, opacity, z-index;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 6px solid var(--color-card-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: var(--transition-all);
+    position: relative;
+    background: white;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+    padding: 2rem 1.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.card-label {
+    background: var(--color-card-label);
+    color: var(--color-text-white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+/* ========================================
+   Card Positions & States
+   ======================================== */
+
+/* Center Position (Active/Clickable) */
+.track-card[data-position="center"] {
+    transform: translateX(-50%) translateY(-50%) scale(1) translateZ(0);
+    opacity: 1;
+    z-index: 30;
+    pointer-events: auto;
+}
+
+.track-card[data-position="center"]:hover .card-inner {
+    transform: scale(1.03);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Left Position */
+.track-card[data-position="left"] {
+    transform: translateX(calc(-150% - var(--gap-cards))) translateY(-50%) scale(0.85) translateZ(0);
+    opacity: 0.7;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Right Position */
+.track-card[data-position="right"] {
+    transform: translateX(calc(50% + var(--gap-cards))) translateY(-50%) scale(0.85) translateZ(0);
+    opacity: 0.7;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Hidden Left Position */
+.track-card[data-position="hidden-left"] {
+    transform: translateX(calc(-300% - calc(var(--gap-cards) * 2))) translateY(-50%) scale(0.7) translateZ(0);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Hidden Right Position */
+.track-card[data-position="hidden-right"] {
+    transform: translateX(calc(200% + calc(var(--gap-cards) * 2))) translateY(-50%) scale(0.7) translateZ(0);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ========================================
+   Navigation Controls
+   ======================================== */
+
+.navigation-controls {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2rem;
+    z-index: 40;
+}
+
+.nav-button {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--color-nav-button);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 300ms ease, box-shadow 300ms ease;
+    padding: 0;
+}
+
+.nav-button svg {
+    width: 40px;
+    height: 40px;
+}
+
+.nav-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.nav-button:active {
+    transform: scale(1.05);
+}
+
+.nav-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.nav-button:disabled:hover {
+    transform: scale(1);
+}
+
+/* ========================================
+   Responsive Design - Tablet
+   ======================================== */
+
+@media (min-width: 768px) {
+    .container {
+        padding: 3rem;
+    }
+    
+    .title-section {
+        top: 2.5rem;
+        left: 3rem;
+    }
+    
+    .carousel-container {
+        height: 650px;
+    }
+    
+    .track-card {
+        max-width: 420px;
+        height: 520px;
+    }
+    
+    .card-label {
+        font-size: 1.4rem;
+        padding: 0.9rem 1.8rem;
+    }
+    
+    /* Show mascot on tablet */
+    .mascot-back-layer,
+    .mascot-front-layer {
+        display: block;
+        transform: translate(-50%, -50%) translate(130px, -190px) scale(0.4);
+    }
+    
+    /* Show side cards on tablet */
+    .track-card[data-position="left"],
+    .track-card[data-position="right"] {
+        display: block;
+    }
+}
+
+/* ========================================
+   Responsive Design - Desktop
+   ======================================== */
+
+@media (min-width: 1024px) {
+    .container {
+        padding: 4rem;
+    }
+    
+    .title-section {
+        top: 3rem;
+        left: 4rem;
+    }
+    
+    .carousel-container {
+        height: 700px;
+    }
+    
+    .track-card {
+        max-width: 480px;
+        height: 580px;
+    }
+    
+    .card-label {
+        font-size: 1.5rem;
+        padding: 1rem 2rem;
+    }
+    
+    /* Show mascot on desktop */
+    .mascot-back-layer,
+    .mascot-front-layer {
+        display: block;
+        transform: translate(-50%, -50%) translate(150px, -200px) scale(0.4);
+    }
+    
+    .mascot-back,
+    .mascot-front {
+        max-width: 500px;
+    }
+}
+
+/* ========================================
+   Mobile Optimizations
+   ======================================== */
+
+@media (max-width: 767px) {
+    .title-section {
+        top: 1.5rem;
+        left: 1.5rem;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .carousel-container {
+        height: 500px;
+    }
+    
+    .track-card {
+        max-width: 300px;
+        height: 400px;
+    }
+    
+    .card-label {
+        font-size: 1.1rem;
+        padding: 0.6rem 1.2rem;
+    }
+    
+    /* Hide side cards on mobile - show only center */
+    .track-card[data-position="left"],
+    .track-card[data-position="right"],
+    .track-card[data-position="hidden-left"],
+    .track-card[data-position="hidden-right"] {
+        display: none;
+    }
+    
+    .navigation-controls {
+        bottom: 1.5rem;
+        gap: 1.5rem;
+    }
+    
+    .nav-button {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .nav-button svg {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* ========================================
+   Animations & Loading States
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.title-section {
+    animation: fadeIn 1s ease-out;
+}
+
+.track-card {
+    animation: fadeIn 0.8s ease-out backwards;
+}
+
+.track-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.track-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.track-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+.nav-button:focus-visible {
+    outline: 3px solid var(--color-text-dark);
+    outline-offset: 4px;
+}
+
+.track-card:focus-visible {
+    outline: 3px solid var(--color-card-border);
+    outline-offset: 4px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -7,284 +7,308 @@
 <style> @-ms-viewport { width: device-width; } </style>
 <link rel="stylesheet" href="../assets/vendor/reset.min.css">
 <link rel="stylesheet" href="../styles/style.css">
+<link rel="stylesheet" href="../styles/morph-transitions.css">
+<link rel="stylesheet" href="../styles/navbar-360.css">
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-<body class="multiple-scenes ">
+<body class="multiple-scenes with-navbar">
+
+<!-- Navbar -->
+<nav class="track-navbar">
+    <div class="navbar-left">
+        <a href="landing.html" class="navbar-back-btn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back</span>
+        </a>
+    </div>
+    <div class="navbar-center">
+        <h1 class="navbar-title">Track Orchidarium</h1>
+    </div>
+    <div class="navbar-right">
+        <button class="navbar-info-btn" title="Track Information" onclick="showTrackInfo()">
+            i
+        </button>
+    </div>
+</nav>
 
 <div id="pano"></div>
 
-<div id="sceneList">
+<!-- Scene list hidden - navigation via hotspots only -->
+<div id="sceneList" style="display: none;">
   <ul class="scenes">
     
-      <a href="javascript:void(0)" class="scene" data-id="0-img_20250330_113002_00_359">
-        <li class="text">IMG_20250330_113002_00_359</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="1-img_20250330_113050_00_360">
-        <li class="text">IMG_20250330_113050_00_360</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="2-img_20250330_114007_00_371">
-        <li class="text">IMG_20250330_114007_00_371</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="3-img_20250330_114639_00_378">
-        <li class="text">IMG_20250330_114639_00_378</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="4-img_20250330_115127_00_383">
-        <li class="text">IMG_20250330_115127_00_383</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="5-img_20250330_115309_00_385">
-        <li class="text">IMG_20250330_115309_00_385</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="6-img_20250330_115427_00_387">
-        <li class="text">IMG_20250330_115427_00_387</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="7-img_20250330_115901_00_393">
-        <li class="text">IMG_20250330_115901_00_393</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="8-img_20250330_115946_00_394">
-        <li class="text">IMG_20250330_115946_00_394</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="9-img_20250330_120223_00_397">
-        <li class="text">IMG_20250330_120223_00_397</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="10-img_20250330_120321_00_398">
-        <li class="text">IMG_20250330_120321_00_398</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="11-img_20250330_120436_00_400">
-        <li class="text">IMG_20250330_120436_00_400</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="12-img_20250330_120512_00_401">
-        <li class="text">IMG_20250330_120512_00_401</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="13-img_20250330_120745_00_404">
-        <li class="text">IMG_20250330_120745_00_404</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="14-img_20250330_121543_00_405">
-        <li class="text">IMG_20250330_121543_00_405</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="15-img_20250330_121712_00_407">
-        <li class="text">IMG_20250330_121712_00_407</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="16-img_20250330_111626_00_342">
-        <li class="text">IMG_20250330_111626_00_342</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="17-img_20250330_111843_00_345">
-        <li class="text">IMG_20250330_111843_00_345</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="18-img_20250330_111934_00_346">
-        <li class="text">IMG_20250330_111934_00_346</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="19-img_20250330_112026_00_347">
-        <li class="text">IMG_20250330_112026_00_347</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="20-img_20250330_112911_00_358">
-        <li class="text">IMG_20250330_112911_00_358</li>
-      </a>
-    
-      <a href="javascript:void(0)" class="scene" data-id="21-img_20250330_111507_00_340">
+      <a href="javascript:void(0)" class="scene" data-id="0-img_20250330_111507_00_340">
         <li class="text">IMG_20250330_111507_00_340</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="22-img_20250330_111546_00_341">
+      <a href="javascript:void(0)" class="scene" data-id="1-img_20250330_111546_00_341">
         <li class="text">IMG_20250330_111546_00_341</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="23-img_20250330_111712_00_343">
+      <a href="javascript:void(0)" class="scene" data-id="2-img_20250330_111626_00_342">
+        <li class="text">IMG_20250330_111626_00_342</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="3-img_20250330_111712_00_343">
         <li class="text">IMG_20250330_111712_00_343</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="24-img_20250330_111751_00_344">
+      <a href="javascript:void(0)" class="scene" data-id="4-img_20250330_111751_00_344">
         <li class="text">IMG_20250330_111751_00_344</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="25-img_20250330_112105_00_348">
+      <a href="javascript:void(0)" class="scene" data-id="5-img_20250330_111843_00_345">
+        <li class="text">IMG_20250330_111843_00_345</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="6-img_20250330_111934_00_346">
+        <li class="text">IMG_20250330_111934_00_346</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="7-img_20250330_112026_00_347">
+        <li class="text">IMG_20250330_112026_00_347</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="8-img_20250330_112105_00_348">
         <li class="text">IMG_20250330_112105_00_348</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="26-img_20250330_112147_00_349">
+      <a href="javascript:void(0)" class="scene" data-id="9-img_20250330_112147_00_349">
         <li class="text">IMG_20250330_112147_00_349</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="27-img_20250330_112234_00_350">
+      <a href="javascript:void(0)" class="scene" data-id="10-img_20250330_112234_00_350">
         <li class="text">IMG_20250330_112234_00_350</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="28-img_20250330_112329_00_351">
+      <a href="javascript:void(0)" class="scene" data-id="11-img_20250330_112329_00_351">
         <li class="text">IMG_20250330_112329_00_351</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="29-img_20250330_112417_00_352">
+      <a href="javascript:void(0)" class="scene" data-id="12-img_20250330_112417_00_352">
         <li class="text">IMG_20250330_112417_00_352</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="30-img_20250330_112540_00_353">
+      <a href="javascript:void(0)" class="scene" data-id="13-img_20250330_112540_00_353">
         <li class="text">IMG_20250330_112540_00_353</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="31-img_20250330_112626_00_354">
+      <a href="javascript:void(0)" class="scene" data-id="14-img_20250330_112626_00_354">
         <li class="text">IMG_20250330_112626_00_354</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="32-img_20250330_112713_00_355">
+      <a href="javascript:void(0)" class="scene" data-id="15-img_20250330_112713_00_355">
         <li class="text">IMG_20250330_112713_00_355</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="33-img_20250330_112807_00_356">
+      <a href="javascript:void(0)" class="scene" data-id="16-img_20250330_112807_00_356">
         <li class="text">IMG_20250330_112807_00_356</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="34-img_20250330_112855_00_357">
+      <a href="javascript:void(0)" class="scene" data-id="17-img_20250330_112855_00_357">
         <li class="text">IMG_20250330_112855_00_357</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="35-img_20250330_113142_00_361">
+      <a href="javascript:void(0)" class="scene" data-id="18-img_20250330_112911_00_358">
+        <li class="text">IMG_20250330_112911_00_358</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="19-img_20250330_113002_00_359">
+        <li class="text">IMG_20250330_113002_00_359</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="20-img_20250330_113050_00_360">
+        <li class="text">IMG_20250330_113050_00_360</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="21-img_20250330_113142_00_361">
         <li class="text">IMG_20250330_113142_00_361</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="36-img_20250330_113218_00_362">
+      <a href="javascript:void(0)" class="scene" data-id="22-img_20250330_113218_00_362">
         <li class="text">IMG_20250330_113218_00_362</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="37-img_20250330_113258_00_363">
+      <a href="javascript:void(0)" class="scene" data-id="23-img_20250330_113258_00_363">
         <li class="text">IMG_20250330_113258_00_363</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="38-img_20250330_113339_00_364">
+      <a href="javascript:void(0)" class="scene" data-id="24-img_20250330_113339_00_364">
         <li class="text">IMG_20250330_113339_00_364</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="39-img_20250330_113422_00_365">
+      <a href="javascript:void(0)" class="scene" data-id="25-img_20250330_113422_00_365">
         <li class="text">IMG_20250330_113422_00_365</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="40-img_20250330_113516_00_366">
+      <a href="javascript:void(0)" class="scene" data-id="26-img_20250330_113516_00_366">
         <li class="text">IMG_20250330_113516_00_366</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="41-img_20250330_113609_00_367">
+      <a href="javascript:void(0)" class="scene" data-id="27-img_20250330_113609_00_367">
         <li class="text">IMG_20250330_113609_00_367</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="42-img_20250330_113750_00_368">
+      <a href="javascript:void(0)" class="scene" data-id="28-img_20250330_113750_00_368">
         <li class="text">IMG_20250330_113750_00_368</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="43-img_20250330_113841_00_369">
+      <a href="javascript:void(0)" class="scene" data-id="29-img_20250330_113841_00_369">
         <li class="text">IMG_20250330_113841_00_369</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="44-img_20250330_113923_00_370">
+      <a href="javascript:void(0)" class="scene" data-id="30-img_20250330_113923_00_370">
         <li class="text">IMG_20250330_113923_00_370</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="45-img_20250330_114159_00_372">
+      <a href="javascript:void(0)" class="scene" data-id="31-img_20250330_114007_00_371">
+        <li class="text">IMG_20250330_114007_00_371</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="32-img_20250330_114159_00_372">
         <li class="text">IMG_20250330_114159_00_372</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="46-img_20250330_114246_00_373">
+      <a href="javascript:void(0)" class="scene" data-id="33-img_20250330_114246_00_373">
         <li class="text">IMG_20250330_114246_00_373</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="47-img_20250330_114341_00_374">
+      <a href="javascript:void(0)" class="scene" data-id="34-img_20250330_114341_00_374">
         <li class="text">IMG_20250330_114341_00_374</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="48-img_20250330_114416_00_375">
+      <a href="javascript:void(0)" class="scene" data-id="35-img_20250330_114416_00_375">
         <li class="text">IMG_20250330_114416_00_375</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="49-img_20250330_114500_00_376">
+      <a href="javascript:void(0)" class="scene" data-id="36-img_20250330_114500_00_376">
         <li class="text">IMG_20250330_114500_00_376</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="50-img_20250330_114538_00_377">
+      <a href="javascript:void(0)" class="scene" data-id="37-img_20250330_114538_00_377">
         <li class="text">IMG_20250330_114538_00_377</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="51-img_20250330_114715_00_379">
+      <a href="javascript:void(0)" class="scene" data-id="38-img_20250330_114639_00_378">
+        <li class="text">IMG_20250330_114639_00_378</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="39-img_20250330_114715_00_379">
         <li class="text">IMG_20250330_114715_00_379</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="52-img_20250330_114759_00_380">
+      <a href="javascript:void(0)" class="scene" data-id="40-img_20250330_114759_00_380">
         <li class="text">IMG_20250330_114759_00_380</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="53-img_20250330_114852_00_381">
+      <a href="javascript:void(0)" class="scene" data-id="41-img_20250330_114852_00_381">
         <li class="text">IMG_20250330_114852_00_381</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="54-img_20250330_115031_00_382">
+      <a href="javascript:void(0)" class="scene" data-id="42-img_20250330_115031_00_382">
         <li class="text">IMG_20250330_115031_00_382</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="55-img_20250330_115208_00_384">
+      <a href="javascript:void(0)" class="scene" data-id="43-img_20250330_115127_00_383">
+        <li class="text">IMG_20250330_115127_00_383</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="44-img_20250330_115208_00_384">
         <li class="text">IMG_20250330_115208_00_384</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="56-img_20250330_115344_00_386">
+      <a href="javascript:void(0)" class="scene" data-id="45-img_20250330_115309_00_385">
+        <li class="text">IMG_20250330_115309_00_385</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="46-img_20250330_115344_00_386">
         <li class="text">IMG_20250330_115344_00_386</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="57-img_20250330_115504_00_388">
+      <a href="javascript:void(0)" class="scene" data-id="47-img_20250330_115427_00_387">
+        <li class="text">IMG_20250330_115427_00_387</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="48-img_20250330_115504_00_388">
         <li class="text">IMG_20250330_115504_00_388</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="58-img_20250330_115559_00_389">
+      <a href="javascript:void(0)" class="scene" data-id="49-img_20250330_115559_00_389">
         <li class="text">IMG_20250330_115559_00_389</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="59-img_20250330_115639_00_390">
+      <a href="javascript:void(0)" class="scene" data-id="50-img_20250330_115639_00_390">
         <li class="text">IMG_20250330_115639_00_390</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="60-img_20250330_115726_00_391">
+      <a href="javascript:void(0)" class="scene" data-id="51-img_20250330_115726_00_391">
         <li class="text">IMG_20250330_115726_00_391</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="61-img_20250330_115813_00_392">
+      <a href="javascript:void(0)" class="scene" data-id="52-img_20250330_115813_00_392">
         <li class="text">IMG_20250330_115813_00_392</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="62-img_20250330_120052_00_395">
+      <a href="javascript:void(0)" class="scene" data-id="53-img_20250330_115901_00_393">
+        <li class="text">IMG_20250330_115901_00_393</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="54-img_20250330_115946_00_394">
+        <li class="text">IMG_20250330_115946_00_394</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="55-img_20250330_120052_00_395">
         <li class="text">IMG_20250330_120052_00_395</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="63-img_20250330_120132_00_396">
+      <a href="javascript:void(0)" class="scene" data-id="56-img_20250330_120132_00_396">
         <li class="text">IMG_20250330_120132_00_396</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="64-img_20250330_120406_00_399">
+      <a href="javascript:void(0)" class="scene" data-id="57-img_20250330_120223_00_397">
+        <li class="text">IMG_20250330_120223_00_397</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="58-img_20250330_120321_00_398">
+        <li class="text">IMG_20250330_120321_00_398</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="59-img_20250330_120406_00_399">
         <li class="text">IMG_20250330_120406_00_399</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="65-img_20250330_120550_00_402">
+      <a href="javascript:void(0)" class="scene" data-id="60-img_20250330_120436_00_400">
+        <li class="text">IMG_20250330_120436_00_400</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="61-img_20250330_120512_00_401">
+        <li class="text">IMG_20250330_120512_00_401</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="62-img_20250330_120550_00_402">
         <li class="text">IMG_20250330_120550_00_402</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="66-img_20250330_120640_00_403">
+      <a href="javascript:void(0)" class="scene" data-id="63-img_20250330_120640_00_403">
         <li class="text">IMG_20250330_120640_00_403</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="67-img_20250330_121635_00_406">
+      <a href="javascript:void(0)" class="scene" data-id="64-img_20250330_120745_00_404">
+        <li class="text">IMG_20250330_120745_00_404</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="65-img_20250330_121543_00_405">
+        <li class="text">IMG_20250330_121543_00_405</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="66-img_20250330_121635_00_406">
         <li class="text">IMG_20250330_121635_00_406</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="67-img_20250330_121712_00_407">
+        <li class="text">IMG_20250330_121712_00_407</li>
       </a>
     
       <a href="javascript:void(0)" class="scene" data-id="68-img_20250330_121822_00_408">
@@ -295,14 +319,72 @@
         <li class="text">IMG_20250330_121919_00_409</li>
       </a>
     
+      <a href="javascript:void(0)" class="scene" data-id="70-img_20250330_122002_00_410">
+        <li class="text">IMG_20250330_122002_00_410</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="71-img_20250330_122039_00_411">
+        <li class="text">IMG_20250330_122039_00_411</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="72-img_20250330_122117_00_412">
+        <li class="text">IMG_20250330_122117_00_412</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="73-img_20250330_122153_00_413">
+        <li class="text">IMG_20250330_122153_00_413</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="74-img_20250330_122238_00_414">
+        <li class="text">IMG_20250330_122238_00_414</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="75-img_20250330_122331_00_415">
+        <li class="text">IMG_20250330_122331_00_415</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="76-img_20250330_122409_00_416">
+        <li class="text">IMG_20250330_122409_00_416</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="77-img_20250330_122512_00_417">
+        <li class="text">IMG_20250330_122512_00_417</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="78-img_20250330_122602_00_418">
+        <li class="text">IMG_20250330_122602_00_418</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="79-img_20250330_122701_00_419">
+        <li class="text">IMG_20250330_122701_00_419</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="80-img_20250330_122851_00_420">
+        <li class="text">IMG_20250330_122851_00_420</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="81-img_20250330_122919_00_421">
+        <li class="text">IMG_20250330_122919_00_421</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="82-img_20250330_122951_00_422">
+        <li class="text">IMG_20250330_122951_00_422</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="83-img_20250330_123024_00_423">
+        <li class="text">IMG_20250330_123024_00_423</li>
+      </a>
+    
   </ul>
 </div>
 
-<div id="titleBar">
+<!-- Title bar hidden - track name in navbar -->
+<div id="titleBar" style="display: none;">
   <h1 class="sceneName"></h1>
 </div>
 
-<a href="javascript:void(0)" id="autorotateToggle">
+<!-- Auto-rotate button hidden - disabled by default -->
+<a href="javascript:void(0)" id="autorotateToggle" style="display: none;">
   <img class="icon off" src="../assets/icons/play.png">
   <img class="icon on" src="../assets/icons/pause.png">
 </a>
@@ -312,7 +394,8 @@
   <img class="icon on" src="../assets/icons/windowed.png">
 </a>
 
-<a href="javascript:void(0)" id="sceneListToggle">
+<!-- Scene list toggle hidden - scene list disabled -->
+<a href="javascript:void(0)" id="sceneListToggle" style="display: none;">
   <img class="icon off" src="../assets/icons/expand.png">
   <img class="icon on" src="../assets/icons/collapse.png">
 </a>
@@ -340,8 +423,17 @@
 <script src="../assets/vendor/bowser.min.js" ></script>
 <script src="../assets/vendor/marzipano.js" ></script>
 
+<script src="../scripts/sw-manager.js"></script>
+<script src="../scripts/morph-transition.js"></script>
 <script src="../data/data-orchid.js"></script>
 <script src="../scripts/index.js"></script>
+
+<script>
+// Track info function
+function showTrackInfo() {
+    alert('Track Orchidarium\n\nExplore the stunning orchid collection of Kebun Raya Balikpapan through this immersive 360° virtual tour.\n\nFeatures:\n- 70 panoramic scenes\n- Interactive navigation\n- Auto-rotate mode\n- Fullscreen support');
+}
+</script>
 
 </body>
 </html>

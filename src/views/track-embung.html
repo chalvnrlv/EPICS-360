@@ -7,12 +7,36 @@
 <style> @-ms-viewport { width: device-width; } </style>
 <link rel="stylesheet" href="../assets/vendor/reset.min.css">
 <link rel="stylesheet" href="../styles/style.css">
+<link rel="stylesheet" href="../styles/morph-transitions.css">
+<link rel="stylesheet" href="../styles/navbar-360.css">
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-<body class="multiple-scenes ">
+<body class="multiple-scenes with-navbar">
+
+<!-- Navbar -->
+<nav class="track-navbar">
+    <div class="navbar-left">
+        <a href="landing.html" class="navbar-back-btn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back</span>
+        </a>
+    </div>
+    <div class="navbar-center">
+        <h1 class="navbar-title">Track Embung</h1>
+    </div>
+    <div class="navbar-right">
+        <button class="navbar-info-btn" title="Track Information" onclick="showTrackInfo()">
+            i
+        </button>
+    </div>
+</nav>
 
 <div id="pano"></div>
 
-<div id="sceneList">
+<!-- Scene list hidden - navigation via hotspots only -->
+<div id="sceneList" style="display: none;">
   <ul class="scenes">
     
       <a href="javascript:void(0)" class="scene" data-id="0-img_20250329_091531_00_232">
@@ -218,15 +242,16 @@
       <a href="javascript:void(0)" class="scene" data-id="50-img_20250329_101543_00_282">
         <li class="text">IMG_20250329_101543_00_282</li>
       </a>
-    
   </ul>
 </div>
 
-<div id="titleBar">
+<!-- Title bar hidden - track name in navbar -->
+<div id="titleBar" style="display: none;">
   <h1 class="sceneName"></h1>
 </div>
 
-<a href="javascript:void(0)" id="autorotateToggle">
+<!-- Auto-rotate button hidden - disabled by default -->
+<a href="javascript:void(0)" id="autorotateToggle" style="display: none;">
   <img class="icon off" src="../assets/icons/play.png">
   <img class="icon on" src="../assets/icons/pause.png">
 </a>
@@ -236,7 +261,8 @@
   <img class="icon on" src="../assets/icons/windowed.png">
 </a>
 
-<a href="javascript:void(0)" id="sceneListToggle">
+<!-- Scene list toggle hidden - scene list disabled -->
+<a href="javascript:void(0)" id="sceneListToggle" style="display: none;">
   <img class="icon off" src="../assets/icons/expand.png">
   <img class="icon on" src="../assets/icons/collapse.png">
 </a>
@@ -264,8 +290,17 @@
 <script src="../assets/vendor/bowser.min.js" ></script>
 <script src="../assets/vendor/marzipano.js" ></script>
 
+<script src="../scripts/sw-manager.js"></script>
+<script src="../scripts/morph-transition.js"></script>
 <script src="../data/data.js"></script>
 <script src="../scripts/index.js"></script>
+
+<script>
+// Track info function
+function showTrackInfo() {
+    alert('Track Embung\n\nExplore the beautiful lake garden area of Kebun Raya Balikpapan through this immersive 360° virtual tour.\n\nFeatures:\n- 51 panoramic scenes\n- Interactive navigation\n- Auto-rotate mode\n- Fullscreen support');
+}
+</script>
 
 </body>
 </html>

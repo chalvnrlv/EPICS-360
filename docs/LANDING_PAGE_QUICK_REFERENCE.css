@@ -1,0 +1,286 @@
+/* EPICS 360 Landing Page - Quick Reference Guide */
+
+/* ========================================
+   LAYOUT STRUCTURE
+   ======================================== */
+
+/*
+┌─────────────────────────────────────────────────────────┐
+│                      EPICS 360                          │
+│           Kebun Raya Balik Papan Virtual Tour          │
+│                    (Title Section)                       │
+└─────────────────────────────────────────────────────────┘
+
+                    ┌────────────┐
+                    │   Mascot   │  
+                    │    Back    │  (Behind center card)
+                    └────────────┘
+
+┌────────────┐     ┌──────────────┐     ┌────────────┐
+│            │     │              │     │            │
+│  Orchid    │     │    Embung    │     │   Hutan    │
+│  (Left)    │     │   (CENTER)   │     │  Paping    │
+│  70% op    │     │   Active     │     │  (Right)   │
+│  Scale:0.85│     │   Scale: 1   │     │  70% op    │
+│            │     │   Clickable  │     │  Scale:0.85│
+│            │     │              │     │            │
+└────────────┘     └──────────────┘     └────────────┘
+
+                    ┌────────────┐
+                    │   Mascot   │
+                    │   Front    │  (In front of cards)
+                    └────────────┘
+
+              ┌──────┐     ┌──────┐
+              │  ←   │     │  →   │
+              │ Prev │     │ Next │
+              └──────┘     └──────┘
+                  (Navigation)
+
+*/
+
+/* ========================================
+   CAROUSEL POSITIONS
+   ======================================== */
+
+/*
+Position States for 3 Cards:
+
+Index 0 (Orchidarium):
+  - When center=0: CENTER
+  - When center=1: LEFT
+  - When center=2: HIDDEN-LEFT
+
+Index 1 (Embung) [DEFAULT CENTER]:
+  - When center=0: RIGHT
+  - When center=1: CENTER ✓
+  - When center=2: LEFT
+
+Index 2 (Hutan Paping):
+  - When center=0: HIDDEN-RIGHT
+  - When center=1: RIGHT
+  - When center=2: CENTER
+
+Transform Values:
+  CENTER:       translateX(-50%) scale(1.0)      Z:30
+  LEFT:         translateX(-150% - 3rem) scale(0.85)  Z:10
+  RIGHT:        translateX(50% + 3rem) scale(0.85)    Z:10
+  HIDDEN-LEFT:  translateX(-300% - 6rem) scale(0.7)   Z:0
+  HIDDEN-RIGHT: translateX(200% + 6rem) scale(0.7)    Z:0
+*/
+
+/* ========================================
+   ANIMATION SEQUENCE
+   ======================================== */
+
+/*
+Navigation Flow (Next Button):
+  
+1. User clicks "Next" (→)
+2. isAnimating = true (prevent spam)
+3. centerIndex: 1 → 2
+4. Sequential card updates:
+   
+   t=0ms:    Card 0 starts moving (LEFT → HIDDEN-LEFT)
+   t=50ms:   Card 1 starts moving (CENTER → LEFT)
+   t=100ms:  Card 2 starts moving (RIGHT → CENTER)
+   
+5. Each transition takes 700ms
+6. Total animation: ~800ms
+7. isAnimating = false (allow next click)
+
+Navigation Flow (Prev Button):
+  
+1. User clicks "Prev" (←)
+2. centerIndex: 1 → 0
+3. Sequential updates (similar timing)
+*/
+
+/* ========================================
+   RESPONSIVE BEHAVIOR
+   ======================================== */
+
+/*
+Mobile (< 768px):
+  ┌──────────────┐
+  │              │
+  │    Embung    │
+  │   (CENTER)   │
+  │              │
+  └──────────────┘
+  
+  ┌───┐     ┌───┐
+  │ ← │     │ → │
+  └───┘     └───┘
+  
+  - Only center card visible
+  - Side cards: display: none
+  - Mascot: hidden
+  - Navigation: 60px buttons
+  - Card: 300x400px
+
+Tablet (768px+):
+  ┌─────┐  ┌──────────┐  ┌─────┐
+  │Orch │  │  Embung  │  │Hutan│
+  │ 70% │  │  CENTER  │  │ 70% │
+  └─────┘  └──────────┘  └─────┘
+  
+  ┌────┐     ┌────┐
+  │ ←  │     │ →  │
+  └────┘     └────┘
+  
+  - All cards visible
+  - 3rem gap between cards
+  - Mascot: still hidden
+  - Navigation: 80px buttons
+  - Card: 420x520px
+
+Desktop (1024px+):
+  ┌─────┐  ┌──────────┐  ┌─────┐
+  │Orch │  │ 🦎       │  │Hutan│
+  │ 70% │  │  Embung  │  │ 70% │
+  └─────┘  └──────────┘  └─────┘
+  
+  ┌────┐     ┌────┐
+  │ ←  │     │ →  │
+  └────┘     └────┘
+  
+  - All cards + mascot visible
+  - Mascot layers positioned at center
+  - Navigation: 80px buttons
+  - Card: 480x580px
+*/
+
+/* ========================================
+   COLOR SCHEME
+   ======================================== */
+
+/*
+Primary Colors:
+  Background:     #FFDD44 (Bright Yellow)
+  Card Border:    #1D3DA0 (Dark Blue)
+  Card Label BG:  rgba(149, 171, 254, 0.8) (Light Blue)
+  Nav Buttons:    #96A9E9 (Soft Blue)
+  
+Text Colors:
+  Title:          #FFFFFF (White)
+  Subtitle:       #262626 (Dark Gray)
+  Card Labels:    #FFFFFF (White)
+  
+Mascot Colors:
+  Primary:        #01B26E (Green)
+  Shadow:         #00A968 (Dark Green)
+*/
+
+/* ========================================
+   INTERACTION STATES
+   ======================================== */
+
+/*
+Navigation Buttons:
+  Default:  Scale 1.0, shadow 0 6px 20px
+  Hover:    Scale 1.1, shadow 0 8px 25px
+  Active:   Scale 1.05
+  Disabled: Opacity 0.5, no hover
+
+Center Card:
+  Default:  Scale 1.0
+  Hover:    Scale 1.03, enhanced shadow
+  Click:    Navigate to track page
+
+Side Cards:
+  Opacity:  0.7
+  Scale:    0.85
+  Pointer:  none (not clickable)
+*/
+
+/* ========================================
+   JAVASCRIPT EVENTS
+   ======================================== */
+
+/*
+Keyboard Controls:
+  ← (Left Arrow):   Previous track
+  → (Right Arrow):  Next track
+  Enter:            Navigate to center track
+  D:                Debug mode (console log)
+
+Mouse Events:
+  Click Nav Button: Rotate carousel
+  Click Center Card: Go to track page
+  Click Side Card:  No action
+
+Touch Events:
+  (Future enhancement: swipe gestures)
+*/
+
+/* ========================================
+   PERFORMANCE OPTIMIZATIONS
+   ======================================== */
+
+/*
+GPU Acceleration:
+  - transform: translateZ(0)
+  - backface-visibility: hidden
+  - will-change: transform, opacity
+
+Smooth Rendering:
+  - Transitions on transform (not left/top)
+  - Hardware-accelerated properties
+  - Composite layers for animations
+
+Animation Locking:
+  - isAnimating flag
+  - 750ms lock duration
+  - Prevents spam clicking
+  - Ensures smooth completion
+*/
+
+/* ========================================
+   FILE STRUCTURE
+   ======================================== */
+
+/*
+src/
+├── views/
+│   └── landing.html          (New carousel structure)
+├── styles/
+│   └── landing.css           (Complete rebuild)
+└── scripts/
+    └── landing-new.js        (Vanilla JS carousel)
+
+assets/images/
+├── orchidarium.png           (Card 1)
+├── embung.png                (Card 2 - default center)
+├── hutan-paping.png          (Card 3)
+├── mascot-frame-back.png     (Behind center card)
+└── mascot-frame-front.png    (In front of center card)
+*/
+
+/* ========================================
+   DEBUGGING
+   ======================================== */
+
+/*
+Browser Console:
+
+// Check current state
+window.carouselDebug.debugState();
+
+Output:
+🔍 Carousel State:
+  Center Index: 1
+  Center Track: Track Embung
+  Card 0 (orchidarium): left
+  Card 1 (embung): center
+  Card 2 (hutan-paping): right
+
+// Navigate programmatically
+window.carouselDebug.navigateTo(0);  // Jump to Orchidarium
+window.carouselDebug.navigateTo(2);  // Jump to Hutan Paping
+
+// Get current track
+let current = window.carouselDebug.getCurrentTrack();
+console.log(current);
+// { id: 'embung', name: 'Track Embung', url: 'track-embung.html' }
+*/

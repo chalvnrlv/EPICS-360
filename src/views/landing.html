@@ -1,110 +1,81 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virtual Tour Kebun Raya Balikpapan</title>
-    <link rel="stylesheet" href="../assets/vendor/reset.min.css">
-    <link rel="stylesheet" href="../styles/landing-style.css">
+    <title>EPICS 360 - Kebun Raya Balik Papan Virtual Tour</title>
+    <link rel="stylesheet" href="../styles/landing.css?v=3.0.0">
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="landing-container">
-        <header class="header">
-            <h1>Virtual Tour 360°</h1>
-            <h2>Kebun Raya Balikpapan</h2>
-            <p>Jelajahi keindahan alam Kebun Raya Balikpapan melalui virtual tour 360° yang menakjubkan</p>
-        </header>
+    <div id="app" class="container">
+        <!-- Title Section -->
+        <div class="title-section">
+            <h1 class="main-title">EPICS 360</h1>
+            <p class="subtitle">Kebun Raya Balik Papan Virtual Tour</p>
+        </div>
 
-        <main class="tracks-selection">
-            <h3>Pilih Jalur Virtual Tour</h3>
-            <div class="tracks-grid">
-                <!-- Track 1: Embung (Now Active) -->
-                <div class="track-card available" onclick="selectTrack('embung')">
-                    <div class="track-image">
-                        <img src="../assets/tiles/0-img_20250329_091531_00_232/preview.jpg" alt="Track Embung" />
-                        <div class="track-overlay">
-                            <div class="play-button">▶</div>
+        <!-- Mascot Background Layer (Behind Center Card) -->
+        <div class="mascot-back-layer">
+            <img src="../assets/images/mascot-frame-back.png" alt="Mascot Background" class="mascot-back">
+        </div>
+
+        <!-- Carousel Container -->
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <!-- Track Card 1: Orchidarium -->
+                <div class="track-card" data-track="orchidarium" data-position="left">
+                    <div class="card-inner">
+                        <img src="../assets/images/orchidarium.png" alt="Track Orchidarium" class="card-image">
+                        <div class="card-overlay">
+                            <div class="card-label">Track Orchidarium</div>
                         </div>
-                    </div>
-                    <div class="track-info">
-                        <h4>Track Embung</h4>
-                        <p>Nikmati ketenangan area embung dengan pemandangan air yang menyejukkan</p>
-                        <div class="track-stats">
-                            <span class="stat-item">
-                                <img src="../assets/icons/info.png" alt="scenes" class="stat-icon">
-                                51 Scene
-                            </span>
-                            <span class="stat-item">
-                                <img src="../assets/icons/link.png" alt="duration" class="stat-icon">
-                                ~30 Menit
-                            </span>
-                        </div>
-                        <div class="track-status available">Tersedia</div>
                     </div>
                 </div>
 
-                <!-- Track 2: Hutan Paping (Now Active) -->
-                <div class="track-card available" onclick="selectTrack('hutan-paping')">
-                    <div class="track-image">
-                        <img src="../assets/tiles/0-img_20250329_111843_00_283/preview.jpg" alt="Track Hutan Paping" />
-                        <div class="track-overlay">
-                            <div class="play-button">▶</div>
+                <!-- Track Card 2: Embung (Center/Default) -->
+                <div class="track-card active" data-track="embung" data-position="center">
+                    <div class="card-inner">
+                        <img src="../assets/images/embung.png" alt="Track Embung" class="card-image">
+                        <div class="card-overlay">
+                            <div class="card-label">Track Embung</div>
                         </div>
-                    </div>
-                    <div class="track-info">
-                        <h4>Track Hutan Paping</h4>
-                        <p>Jelajahi keanekaragaman hayati di area hutan paping yang eksotis</p>
-                        <div class="track-stats">
-                            <span class="stat-item">
-                                <img src="../assets/icons/info.png" alt="scenes" class="stat-icon">
-                                55 Scene
-                            </span>
-                            <span class="stat-item">
-                                <img src="../assets/icons/link.png" alt="duration" class="stat-icon">
-                                ~40 Menit
-                            </span>
-                        </div>
-                        <div class="track-status available">Tersedia</div>
                     </div>
                 </div>
 
-                <!-- Track 3: Orchidarium (Now Active) -->
-                <div class="track-card available" onclick="selectTrack('orchidarium')">
-                    <div class="track-image">
-                        <img src="../assets/tiles/0-img_20250330_113002_00_359/preview.jpg" alt="Track Orchidarium" />
-                        <div class="track-overlay">
-                            <div class="play-button">▶</div>
+                <!-- Track Card 3: Hutan Paping -->
+                <div class="track-card" data-track="hutan-paping" data-position="right">
+                    <div class="card-inner">
+                        <img src="../assets/images/hutan-paping.png" alt="Track Hutan Paping" class="card-image">
+                        <div class="card-overlay">
+                            <div class="card-label">Track Hutan Paping</div>
                         </div>
-                    </div>
-                    <div class="track-info">
-                        <h4>Track Orchidarium</h4>
-                        <p>Temukan keindahan koleksi anggrek langka di rumah kaca orchidarium</p>
-                        <div class="track-stats">
-                            <span class="stat-item">
-                                <img src="../assets/icons/info.png" alt="scenes" class="stat-icon">
-                                70 Scene
-                            </span>
-                            <span class="stat-item">
-                                <img src="../assets/icons/link.png" alt="duration" class="stat-icon">
-                                ~25 Menit
-                            </span>
-                        </div>
-                        <div class="track-status available">✓ Tersedia</div>
                     </div>
                 </div>
             </div>
-        </main>
+        </div>
 
-        <footer class="footer">
-            <p>&copy; 2025 Kebun Raya Balikpapan - Virtual Tour 360°</p>
-            <div class="footer-links">
-                <a href="#about">Tentang</a>
-                <a href="#contact">Kontak</a>
-                <a href="#help">Bantuan</a>
-            </div>
-        </footer>
+        <!-- Mascot Front Layer (In Front of Center Card) -->
+        <div class="mascot-front-layer">
+            <img src="../assets/images/mascot-frame-front.png" alt="Mascot Front" class="mascot-front">
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="navigation-controls">
+            <button class="nav-button prev-button" id="prevBtn" aria-label="Previous track">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18l-6-6 6-6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="nav-button next-button" id="nextBtn" aria-label="Next track">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 18l6-6-6-6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
     </div>
 
-    <script src="../scripts/landing.js"></script>
+    <script src="../scripts/sw-manager.js?v=3.0.0"></script>
+    <script src="../scripts/landing-new.js?v=3.0.0"></script>
 </body>
 </html>
